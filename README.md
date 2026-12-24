@@ -4,7 +4,7 @@ Halaman portal formulir inspeksi QSHE. Isi mengikuti https://link.qshe.my.id/ins
 
 | Tombol | Tujuan |
 |---|---|
-| Inspeksi Kendaraan Operasional | https://link.qshe.my.id/lHwWUE |
+| Inspeksi Kendaraan Operasional | https://forms.cloud.microsoft/r/ptxG83r0d2 |
 | Inspeksi Forklift | https://link.qshe.my.id/T4y8Qk |
 | Inspeksi Spill Kit | https://link.qshe.my.id/9Ud6jk |
 | Inspeksi Eyewash | https://link.qshe.my.id/OaswHd |
