@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Ambil data dashboard 6S Warehouse dari Excel ke data.js.
-Pakai: python3 ambil-data.py "Persentase Penaatan 6S Warehouse Dashboard.xlsx"
+Pakai: KUNCI_PORTAL=... python3 ambil-data.py "Persentase Penaatan 6S Warehouse Dashboard.xlsx"
 Nama dan email PIC, nama pemeriksa, dan nama orang di dalam uraian SENGAJA tidak diambil karena halaman ini terbuka untuk umum."""
 import json, re, sys, os, warnings, datetime
 import openpyxl
@@ -61,6 +61,9 @@ for v in adv.iter_rows(min_row=2, values_only=True):
 for q in area: q['t'] = len(q['f'])
 data = dict(per=per.isoformat(), bulan=[bulan[i] for i in sudah], target=.9, area=area,
             item=sorted(([n, peta.get(n, 'Lainnya'), j] for n, j in item.items()), key=lambda q: -q[2]), lewat=lewat, tua=tua, lain=lain)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); sys.dont_write_bytecode = True
+from sandi import sandi
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data.js')
-open(out, 'w', encoding='utf-8').write('window.DATA6S=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('},{', '},\n{') + ';\n')
+open(out, 'w', encoding='utf-8').write("window.DATA6S_SANDI='" + sandi(data) + "';\n")
+if '--lihat' in sys.argv: print(json.dumps(data, ensure_ascii=False, indent=1))          # untuk diperiksa, jangan disimpan ke repo
 print(len(area), 'area,', len(set(a['u'] for a in area)), 'tautan unik,', sum(item.values()), 'temuan open, data per', per)

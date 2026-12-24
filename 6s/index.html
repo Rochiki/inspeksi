@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#0f3d49">
 <link rel="icon" href="../assets/ikon-6s.webp">
 <link rel="stylesheet" href="gaya.css?v=3">
+<script src="../kunci.js?v=1"></script>
 </head>
 <body>
 <header id="atas"><div class="kpl">
@@ -36,7 +37,9 @@
   </section>
 </main>
 <noscript>Halaman ini memerlukan JavaScript.</noscript>
-<script src="data.js?v=2"></script>
-<script src="papan.js?v=2"></script>
+<script src="data.js?v=3"></script>
+<script>
+if (KUNCI.kata) KUNCI.baca(DATA6S_SANDI).then(function (d) { window.DATA6S = d; var s = document.createElement('script'); s.src = 'papan.js?v=2'; document.body.appendChild(s); }, KUNCI.ulang);
+</script>
 </body>
 </html>

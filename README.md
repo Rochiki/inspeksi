@@ -16,7 +16,7 @@ Halaman portal formulir inspeksi QSHE. Isi mengikuti https://link.qshe.my.id/ins
 | Chat WhatsApp | WhatsApp QSHE dengan teks otomatis "Halo Teh JASMIN!" |
 | Email QSHE (tampil di laptop) | qshebs@pt.hexindo-tbk.co.id |
 
-Kata kunci JASMIN tampil di bagian Dukungan Teknis (ketuk untuk menyalin). Bila kata kunci JASMIN diganti, ubah juga di `index.html` (`data-kunci` dan teks di sebelahnya).
+Portal dan halaman 6S dibuka dengan kata kunci (`kunci.js`), sama dengan kata kunci JASMIN, dan diingat 60 hari per perangkat. Kata kuncinya tidak ditulis di repo ini. Ganti kata kunci: `KUNCI_PORTAL=... python3 sandi.py`, naikkan `SIMPAN` dan `kunci.js?v=`, buat ulang data 6S, lalu salin `kunci.js` ke `mydoc/portal-inspeksi/`. `fasilitas/` tetap terbuka supaya scan stiker QR langsung jalan; mengisinya punya kata kunci sendiri.
 
 Halaman ini juga disalin ke repo `mydoc`, folder `portal-inspeksi/`. Perubahan di sini tidak ikut otomatis.
 
@@ -48,6 +48,6 @@ Inspeksi APAR, hydrant, smoke dan heat detector, MCFA, tombol alarm, spill kit, 
 ## Inspeksi 6S Warehouse (`6s/`)
 Dashboard hanya tampilan, ditambah daftar lokasi yang membuka folder form inspeksi OneDrive tiap area. Sumbernya workbook "Persentase Penaatan 6S Warehouse Dashboard".
 
-Memperbarui angka: simpan workbook di Excel, jalankan `python3 6s/ambil-data.py "nama file.xlsx"`, naikkan `data.js?v=` di `6s/index.html`, lalu push. Angka tidak ikut berubah sendiri saat Excel diubah.
+Memperbarui angka: simpan workbook di Excel, jalankan `KUNCI_PORTAL=... python3 6s/ambil-data.py "nama file.xlsx"`, naikkan `data.js?v=` di `6s/index.html`, lalu push. Angka tidak ikut berubah sendiri saat Excel diubah.
 
-Halaman ini terbuka untuk umum, jadi nama dan email PIC serta nama pemeriksa tidak diambil dari Excel. Uraian temuan dan tindak lanjutnya tampil di `#lokasi/KODE`, dengan nama orang dihapus.
+Kuncinya ringan (kata yang dibagikan ke banyak orang), jadi nama dan email PIC serta nama pemeriksa tidak diambil dari Excel. Uraian temuan dan tindak lanjutnya tampil di `#lokasi/KODE`, dengan nama orang dihapus.
