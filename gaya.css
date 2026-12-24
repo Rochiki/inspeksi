@@ -143,14 +143,10 @@ h2 img{width:2.8rem;height:auto}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* ---------- Inspeksi Fasilitas HO: tombol melebar di baris sendiri ---------- */
-.b.w-n{--c1:#5b7fa8;--c2:#33547c;--g:#1f3857;--s:60,100,150}
-.lebar{grid-column:1/-1}.lebar .b{height:8.4rem}.lebar .ic{left:1.2rem;top:0;width:12.6rem;height:8.4rem;gap:.3rem}.lebar .ic img{max-height:5.4rem;max-width:4.1rem;animation:apung 3.2s ease-in-out infinite}.lebar .ic img:nth-child(2){animation-delay:.4s}.lebar .ic img:nth-child(3){animation-delay:.8s}
-.lebar .lb{left:14.6rem;right:3rem;bottom:auto;top:50%;text-align:left;font-size:1.7rem;color:#fff;text-shadow:0 .1rem .2rem rgba(0,0,0,.35);transform:translate3d(0,-50%,1.8rem)}.lebar .lb small{display:block;margin-top:.3rem;font-size:1.16rem;font-weight:500;line-height:1.3;letter-spacing:0}
-.lebar .pn{right:1.4rem;top:50%;margin-top:-.8rem;stroke:rgba(255,255,255,.8)}
-@media not all and (min-width:640px) and (min-aspect-ratio:6/5){.links{gap:1.1rem 1.2rem;margin-top:1.4rem}.links li:not(.lebar) .b{height:10.6rem}.links li:not(.lebar) .ic{top:.4rem}}
-@media (min-width:640px) and (min-aspect-ratio:6/5){
-  .links{top:5rem;gap:1.7rem 2rem}.b,.lebar .b{height:11.1rem}.ic{height:11.1rem}.ic img{max-height:8.4rem}.lb{font-size:2.45rem}
-  .lebar .ic{left:2rem;width:25rem;height:11.1rem;gap:1.2rem}.lebar .ic img{max-height:8rem;max-width:8rem}.lebar .lb{left:29rem;right:6rem;font-size:2.8rem}.lebar .lb small{font-size:1.6rem}.lebar .pn{right:2.4rem;margin-top:-1rem}
-}
-@media (prefers-reduced-motion:reduce){.lebar .ic img{animation:none}}
+/* ---------- Inspeksi Fasilitas HO dan 6S Warehouse ---------- */
+.b.w-n{--c1:#5b7fa8;--c2:#33547c;--g:#1f3857;--s:60,100,150}.b.w-6{--c1:#2f8796;--c2:#14535f;--g:#0b363f;--s:30,110,125}
+.w-n .lb,.w-6 .lb{color:#fff;text-shadow:0 .1rem .2rem rgba(0,0,0,.4)}.w-n .pn,.w-6 .pn{stroke:rgba(255,255,255,.8)}
+.fasilitas{gap:.3rem}.fasilitas img{max-width:2.9rem;animation:apung 3.2s ease-in-out infinite}.fasilitas img:nth-child(2){animation-delay:.4s}.fasilitas img:nth-child(3){animation-delay:.8s}.enams img{animation:apung 3.6s ease-in-out infinite}
+@media not all and (min-width:640px) and (min-aspect-ratio:6/5){.links{gap:1.1rem 1.2rem;margin-top:1.4rem}.b{height:10.6rem}.ic{top:.4rem}.enams img{max-height:5rem}}
+@media (min-width:640px) and (min-aspect-ratio:6/5){.links{top:5rem;gap:1.7rem 2rem}.b{height:11.1rem}.ic{height:11.1rem}.ic img{max-height:8.4rem}.lb{font-size:2.45rem}.fasilitas img{max-width:3.6rem}}
+@media (prefers-reduced-motion:reduce){.fasilitas img,.enams img{animation:none}}

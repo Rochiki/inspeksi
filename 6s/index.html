@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Inspeksi 6S Warehouse</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f3d49">
+<link rel="icon" href="../assets/ikon-6s.webp">
+<link rel="stylesheet" href="gaya.css?v=2">
+</head>
+<body>
+<header id="atas"><div class="kpl">
+  <a class="balik" href="../" aria-label="Kembali ke Portal Inspeksi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <b>6S Warehouse</b>
+  <nav aria-label="Menu 6S"><a href="#dashboard">Dashboard</a><a href="#lokasi">Lokasi</a></nav>
+</div></header>
+<main>
+  <section id="h-dashboard">
+    <img class="spanduk" src="gambar/kepala.webp" width="1800" height="375" alt="6S Warehouse Dashboard">
+    <div class="bilah">
+      <a class="tb" href="#lokasi">Isi inspeksi: pilih lokasi</a>
+      <label>Periode <select id="bulan"></select></label>
+      <span class="ket" id="per"></span>
+    </div>
+    <div id="papan"></div>
+  </section>
+  <section id="h-lokasi" hidden>
+    <h1>Pilih lokasi inspeksi</h1>
+    <p class="ket">Ketuk lokasi untuk membuka folder form inspeksinya di OneDrive.</p>
+    <div class="cari"><input id="cari" type="search" placeholder="Cari nama lokasi atau kode WHS" aria-label="Cari nama lokasi atau kode WHS" autocomplete="off"><div class="saring" id="saring"></div></div>
+    <p class="ket" id="jml" aria-live="polite"></p>
+    <ul id="daftar"></ul>
+  </section>
+</main>
+<noscript>Halaman ini memerlukan JavaScript.</noscript>
+<script src="data.js?v=1"></script>
+<script src="papan.js?v=1"></script>
+</body>
+</html>

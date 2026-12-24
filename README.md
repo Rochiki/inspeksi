@@ -11,6 +11,7 @@ Halaman portal formulir inspeksi QSHE. Isi mengikuti https://link.qshe.my.id/ins
 | Inspeksi APAR | https://forms.cloud.microsoft/pages/responsepage.aspx?id=DOLA1C3mVkuR2WXQnKH7H0Ceo0lnySFDlZv3EjF0HgZUNERGRzNUTzlYMUxPT1o2S1Y3UEpJUFYzSS4u&route=shorturl |
 | Inspeksi Kotak P3K | https://forms.cloud.microsoft/pages/responsepage.aspx?id=DOLA1C3mVkuR2WXQnKH7H0Ceo0lnySFDlZv3EjF0HgZUMEZKMk1VSUVRU1RaUzFHUFVJQkQ4UjVNOS4u&route=shorturl |
 | Inspeksi Fasilitas HO | `fasilitas/`, aplikasi di repo ini |
+| Inspeksi 6S Warehouse | `6s/`, dashboard dan daftar 78 lokasi |
 | Teh JASMIN / Buka JASMIN | https://jasmin.qshe.my.id/ |
 | Chat WhatsApp | WhatsApp QSHE dengan teks otomatis "Halo Teh JASMIN!" |
 | Email QSHE (tampil di laptop) | qshebs@pt.hexindo-tbk.co.id |
@@ -43,3 +44,10 @@ Inspeksi APAR, hydrant, smoke dan heat detector, MCFA, tombol alarm, spill kit, 
 - Foto dikecilkan di HP (maksimal sekitar 260 KB) dan diberi kode serta waktu. Foto yang lebih tua dari angka di lembar *Pengaturan* (bawaan 365 hari) dibuang otomatis; data inspeksi dan rekap tetap ada.
 - Jangan ubah `alamat` di `setelan.js` setelah stiker ditempel.
 - `lib/`: jsQR 1.4.0 (Apache-2.0), qrcode-generator 1.4.4 (MIT), ExcelJS (MIT). `font/`: Plus Jakarta Sans (SIL OFL 1.1).
+
+## Inspeksi 6S Warehouse (`6s/`)
+Dashboard hanya tampilan, ditambah daftar lokasi yang membuka folder form inspeksi OneDrive tiap area. Sumbernya workbook "Persentase Penaatan 6S Warehouse Dashboard".
+
+Memperbarui angka: simpan workbook di Excel, jalankan `python3 6s/ambil-data.py "nama file.xlsx"`, naikkan `data.js?v=` di `6s/index.html`, lalu push. Angka tidak ikut berubah sendiri saat Excel diubah.
+
+Halaman ini terbuka untuk umum, jadi nama dan email PIC, nama pemeriksa, dan uraian temuan tidak diambil dari Excel.
