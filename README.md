@@ -10,6 +10,7 @@ Halaman portal formulir inspeksi QSHE. Isi mengikuti https://link.qshe.my.id/ins
 | Inspeksi Eyewash | https://link.qshe.my.id/OaswHd |
 | Inspeksi APAR | https://link.qshe.my.id/ZLyXK0 |
 | Inspeksi Kotak P3K | https://link.qshe.my.id/phupme |
+| Inspeksi Fasilitas HO | `fasilitas/`, aplikasi di repo ini |
 | Teh JASMIN / Buka JASMIN | https://jasmin.qshe.my.id/ |
 | Chat WhatsApp | WhatsApp QSHE dengan teks otomatis "Halo Teh JASMIN!" |
 | Email QSHE (tampil di laptop) | qshebs@pt.hexindo-tbk.co.id |
@@ -28,3 +29,16 @@ Ganti tujuan formulir cukup dari short link-nya; halaman ini tidak perlu diubah.
 - `assets/`: latar, ikon, logo, Teh JASMIN, huruf Poppins (SIL Open Font License).
 
 Setelah mengubah `gaya.css`, `gerak.js`, atau `musik.js`, naikkan angka `?v=` di `index.html`.
+
+## Inspeksi Fasilitas HO (`fasilitas/`)
+
+Inspeksi APAR, hydrant, smoke dan heat detector, MCFA, tombol alarm, spill kit, TPS LB3, P3K, eyewash, lampu exit, dan jenis lain yang ditambah sendiri. Tiap titik punya stiker QR yang membuka `https://inspeksi.qshe.my.id/fasilitas/?KODE`.
+
+- **Melihat bebas, mengisi perlu kata kunci.** Kata bawaan hanya disimpan sebagai sidik SHA-256 di `inti.js`; bisa diganti di Spreadsheet, lembar *Pengaturan*, baris "Kata kunci input". Pemeriksaannya di server.
+- **Alur data:** GitHub (kode) → Cloudflare Pages (halaman) → Google Apps Script (Spreadsheet, Drive, email rekap). Tanpa sinyal, isian disimpan di IndexedDB lalu dikirim saat tersambung.
+- `inti.js` berisi semua aturan (ceklis, status, closing, rekap) dan dipakai di browser maupun di Apps Script, jadi tidak ada aturan ganda. `google/jembatan.gs` menghubungkannya ke layanan Google. `contoh.js` dipakai selama `url` di `setelan.js` kosong.
+- **Menyambungkan:** ikuti Kelola → Sambungan ke Google, lalu isi `url` di `fasilitas/setelan.js`. Kalau `inti.js` atau `jembatan.gs` berubah, salin ulang kodenya ke Apps Script dan buat New version di Manage deployments.
+- Status: butir bertanda penting yang tidak sesuai, atau masa berlaku lewat, berarti *Tidak layak pakai*; butir lain berarti *Perlu perbaikan*. Jadwal cek per jenis (1 sampai 12 bulan) menentukan alat mana yang dihitung belum dicek.
+- Foto dikecilkan di HP (maksimal sekitar 260 KB) dan diberi kode serta waktu. Foto yang lebih tua dari angka di lembar *Pengaturan* (bawaan 365 hari) dibuang otomatis; data inspeksi dan rekap tetap ada.
+- Jangan ubah `alamat` di `setelan.js` setelah stiker ditempel.
+- `lib/`: jsQR 1.4.0 (Apache-2.0), qrcode-generator 1.4.4 (MIT), ExcelJS (MIT). `font/`: Plus Jakarta Sans (SIL OFL 1.1).
