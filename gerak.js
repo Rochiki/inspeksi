@@ -85,7 +85,7 @@
       gl.uniform2f(U.c, x + Math.sin(t * 0.3) * 0.5, y + Math.cos(t * 0.23) * 0.4); gl.uniform1f(U.t, t % 3600); gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     if (land.matches && halus) papan.style.transform = 'rotateY(' + (x * 4).toFixed(2) + 'deg) rotateX(' + (-y * 3).toFixed(2) + 'deg)';
-    else papan.style.transform = 'rotateY(' + (x * 5 + Math.sin(t * 0.6) * 1.2).toFixed(2) + 'deg)';
+    else papan.style.transform = 'rotateY(' + (x * 2.2 + Math.sin(t * 0.6) * 0.9).toFixed(2) + 'deg)';
     depan(t, dt);
   }
   function mulai() { if (!jalan && !d.hidden) { jalan = 1; t0 = performance.now(); requestAnimationFrame(bingkai); } }

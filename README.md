@@ -14,6 +14,10 @@ Halaman portal formulir inspeksi QSHE. Isi mengikuti https://link.qshe.my.id/ins
 | Chat WhatsApp | WhatsApp QSHE dengan teks otomatis "Halo Teh JASMIN!" |
 | Email QSHE (tampil di laptop) | qshebs@pt.hexindo-tbk.co.id |
 
+Kata kunci JASMIN tampil di bagian Dukungan Teknis (ketuk untuk menyalin). Bila kata kunci JASMIN diganti, ubah juga di `index.html` (`data-kunci` dan teks di sebelahnya).
+
+Halaman ini juga disalin ke repo `mydoc`, folder `portal-inspeksi/`. Perubahan di sini tidak ikut otomatis.
+
 Ganti tujuan formulir cukup dari short link-nya; halaman ini tidak perlu diubah.
 
 ## Berkas
