@@ -1,19 +1,20 @@
 /* ============================================================
    Inspeksi Fasilitas HO: penghubung Google (Spreadsheet, Drive, Gmail)
-   Cara pakai: tempel seluruh kode, pilih fungsi "siapkan", klik Run, izinkan.
+   Cara pakai: buka Spreadsheet > Ekstensi > Apps Script, tempel seluruh kode, pilih fungsi "siapkan", klik Run, izinkan.
    Setelah itu Deploy > New deployment > Web app > Execute as: Me, Who has access: Anyone.
    ============================================================ */
 var ZONA = 'Asia/Jakarta';
 var INDUK = 'Inspeksi Fasilitas HO';
 
-/** Jalankan SEKALI. Membuat spreadsheet, folder foto dan rekap, dan 50 kode APAR. Aman dijalankan ulang. */
+/** Jalankan SEKALI. Mengisi spreadsheet tempat skrip ini dipasang (atau membuat baru bila tidak ada), folder foto dan rekap, dan 50 kode APAR.
+    Aman dijalankan ulang: lembar yang sudah ada tidak disentuh. */
 function siapkan() {
   var P = PropertiesService.getScriptProperties(); if (!P.getProperty('RAHASIA')) P.setProperty('RAHASIA', Utilities.getUuid() + Utilities.getUuid());
   var induk = ambilFolder_(P, 'INDUK', function () { return DriveApp.createFolder(INDUK); }); ambilFolder_(P, 'FOTO', function () { return induk.createFolder('Foto'); }); ambilFolder_(P, 'REKAP', function () { return induk.createFolder('Rekap'); });
-  var buku = null; try { if (P.getProperty('BUKU')) buku = SpreadsheetApp.openById(P.getProperty('BUKU')); } catch (e) { buku = null; } if (!buku) { buku = SpreadsheetApp.create(INDUK); P.setProperty('BUKU', buku.getId()); DriveApp.getFileById(buku.getId()).moveTo(induk); }
+  var buku = null; try { if (P.getProperty('BUKU')) buku = SpreadsheetApp.openById(P.getProperty('BUKU')); } catch (e) { buku = null; } if (!buku) { buku = SpreadsheetApp.getActiveSpreadsheet(); if (!buku) { buku = SpreadsheetApp.create(INDUK); DriveApp.getFileById(buku.getId()).moveTo(induk); } P.setProperty('BUKU', buku.getId()); }
   var isi = CEK.awal(); var db = db_();
-  Object.keys(CEK.KOLOM).forEach(function (n) { var s = buku.getSheetByName(n); if (s) return; s = buku.insertSheet(n); var K = CEK.KOLOM[n]; s.getRange(1, 1, s.getMaxRows(), K.length).setNumberFormat('@'); s.getRange(1, 1, 1, K.length).setValues([K]).setFontWeight('bold').setBackground('#f1f2f4'); s.setFrozenRows(1); if (isi[n]) db.tambah(n, isi[n]); if (n === 'Aset' || n === 'Inspeksi') s.getRange(1, 1, s.getMaxRows(), K.length).createFilter(); });
-  ['Sheet1', 'Lembar1'].forEach(function (n) { var s = buku.getSheetByName(n); if (s && buku.getSheets().length > 1) buku.deleteSheet(s); });
+  Object.keys(CEK.KOLOM).forEach(function (n) { var s = buku.getSheetByName(n); if (s) return; s = buku.insertSheet(n); var K = CEK.KOLOM[n]; s.getRange(1, 1, s.getMaxRows(), K.length).setNumberFormat('@'); s.getRange(1, 1, 1, K.length).setValues([K]).setFontWeight('bold').setBackground('#f1f2f4'); s.setFrozenRows(1); SpreadsheetApp.flush(); if (isi[n]) db.tambah(n, isi[n]); if (n === 'Aset' || n === 'Inspeksi') s.getRange(1, 1, s.getMaxRows(), K.length).createFilter(); });
+  ['Sheet1', 'Lembar1'].forEach(function (n) { var s = buku.getSheetByName(n); if (s && s.getLastRow() === 0 && buku.getSheets().length > 1) buku.deleteSheet(s); });
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'rawatHarian') ScriptApp.deleteTrigger(t); }); ScriptApp.newTrigger('rawatHarian').timeBased().everyDays(1).atHour(2).inTimezone(ZONA).create();
   Logger.log('Selesai. Spreadsheet: ' + buku.getUrl()); Logger.log('Kata kunci input bisa diganti di lembar "Pengaturan". Kalau kosong, dipakai kata bawaan.'); return buku.getUrl();
 }
