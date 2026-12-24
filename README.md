@@ -4,12 +4,12 @@ Halaman portal formulir inspeksi QSHE. Isi mengikuti https://link.qshe.my.id/ins
 
 | Tombol | Tujuan |
 |---|---|
-| Inspeksi Kendaraan Operasional | https://forms.cloud.microsoft/r/ptxG83r0d2 |
-| Inspeksi Forklift | https://link.qshe.my.id/T4y8Qk |
-| Inspeksi Spill Kit | https://link.qshe.my.id/9Ud6jk |
-| Inspeksi Eyewash | https://link.qshe.my.id/OaswHd |
-| Inspeksi APAR | https://link.qshe.my.id/ZLyXK0 |
-| Inspeksi Kotak P3K | https://link.qshe.my.id/phupme |
+| Inspeksi Kendaraan Operasional | https://forms.cloud.microsoft/pages/responsepage.aspx?id=DOLA1C3mVkuR2WXQnKH7H7ucICFfPjNLsZpD4wkQJThUMktNVk5WTzBVWVpOQzRTOUxTWjlXMEJFSi4u&route=shorturl |
+| Inspeksi Forklift | https://forms.cloud.microsoft/pages/responsepage.aspx?id=DOLA1C3mVkuR2WXQnKH7H0Ceo0lnySFDlZv3EjF0HgZURVU5WkxHNzgwOU9RUUVOQlBFV0JaTUlVVC4u&route=shorturl |
+| Inspeksi Spill Kit | https://forms.cloud.microsoft/pages/responsepage.aspx?id=DOLA1C3mVkuR2WXQnKH7H7ucICFfPjNLsZpD4wkQJThUNlVIMFhCNzlHSks4Mk8xV1VaU1M1N0lIOC4u&route=shorturl |
+| Inspeksi Eyewash | https://forms.cloud.microsoft/pages/responsepage.aspx?id=DOLA1C3mVkuR2WXQnKH7H0Ceo0lnySFDlZv3EjF0HgZURE8wMU9RSVlCOUdHN0oxVTNKN0lLNUNLNS4u&route=shorturl |
+| Inspeksi APAR | https://forms.cloud.microsoft/pages/responsepage.aspx?id=DOLA1C3mVkuR2WXQnKH7H0Ceo0lnySFDlZv3EjF0HgZUNERGRzNUTzlYMUxPT1o2S1Y3UEpJUFYzSS4u&route=shorturl |
+| Inspeksi Kotak P3K | https://forms.cloud.microsoft/pages/responsepage.aspx?id=DOLA1C3mVkuR2WXQnKH7H0Ceo0lnySFDlZv3EjF0HgZUMEZKMk1VSUVRU1RaUzFHUFVJQkQ4UjVNOS4u&route=shorturl |
 | Inspeksi Fasilitas HO | `fasilitas/`, aplikasi di repo ini |
 | Teh JASMIN / Buka JASMIN | https://jasmin.qshe.my.id/ |
 | Chat WhatsApp | WhatsApp QSHE dengan teks otomatis "Halo Teh JASMIN!" |
@@ -19,7 +19,7 @@ Kata kunci JASMIN tampil di bagian Dukungan Teknis (ketuk untuk menyalin). Bila 
 
 Halaman ini juga disalin ke repo `mydoc`, folder `portal-inspeksi/`. Perubahan di sini tidak ikut otomatis.
 
-Ganti tujuan formulir cukup dari short link-nya; halaman ini tidak perlu diubah.
+Tombol membuka Microsoft Forms langsung. Bila formulirnya diganti, ubah tautannya di `index.html`.
 
 ## Berkas
 - `index.html`: isi halaman, satu halaman untuk laptop (landscape) dan HP (portrait).
