@@ -50,4 +50,4 @@ Dashboard hanya tampilan, ditambah daftar lokasi yang membuka folder form inspek
 
 Memperbarui angka: simpan workbook di Excel, jalankan `python3 6s/ambil-data.py "nama file.xlsx"`, naikkan `data.js?v=` di `6s/index.html`, lalu push. Angka tidak ikut berubah sendiri saat Excel diubah.
 
-Halaman ini terbuka untuk umum, jadi nama dan email PIC, nama pemeriksa, dan uraian temuan tidak diambil dari Excel.
+Halaman ini terbuka untuk umum, jadi nama dan email PIC serta nama pemeriksa tidak diambil dari Excel. Uraian temuan dan tindak lanjutnya tampil di `#lokasi/KODE`, dengan nama orang dihapus.

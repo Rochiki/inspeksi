@@ -14,10 +14,19 @@
   var skor = function (i) { return isi(i).map(function (a) { return a.s[i]; }); };
   var B = D.bulan.length - 1, N = D.area.length;
   var tanda = function (k) { return '<span class="st" style="color:' + ST[k][1] + '">' + ST[k][0] + '</span>'; };
-  var taut = function (a) { return a.u ? '<a href="' + esc(a.u) + '" target="_blank" rel="noopener noreferrer">' + esc(a.n) + '</a>' : esc(a.n); };
+  var taut = function (a) { return '<a href="#lokasi/' + esc(a.k) + '">' + esc(a.n) + '</a>'; };
   function kartu(a) {
     var v = a.s[B], k = kelas(v);
-    return '<a class="lk" href="' + esc(a.u) + '" target="_blank" rel="noopener noreferrer"><i class="tt" style="background:' + ST[k][1] + '"></i><span class="nm"><b>' + esc(a.n) + '</b><small>WHS ' + esc(a.k) + ' · ' + (v == null ? 'Belum submit ' + D.bulan[B] : D.bulan[B] + ': ' + pr(v)) + '</small></span><span class="bk">Buka form</span></a>';
+    return '<div class="lk"><i class="tt" style="background:' + ST[k][1] + '"></i><a class="nm" href="#lokasi/' + esc(a.k) + '"><b>' + esc(a.n) + '</b><small>WHS ' + esc(a.k) + ' · ' + (v == null ? 'Belum submit ' + D.bulan[B] : D.bulan[B] + ': ' + pr(v)) + (a.t ? ' · <em>' + a.t + ' temuan</em>' : '') + '</small></a><a class="bk" href="' + esc(a.u) + '" target="_blank" rel="noopener noreferrer" aria-label="Isi form ' + esc(a.n) + '">Isi form</a></div>';
+  }
+  function rinci(a) {
+    var n = D.bulan.length - 1, v = a.s[n], k = kelas(v), ada = a.s.filter(function (x) { return x != null; }), kosong = D.bulan.filter(function (_, i) { return a.s[i] == null; }).map(lengkap);
+    var hari = function (d) { return Math.round((new Date(D.per) - new Date(d)) / 864e5); };
+    $('h-rinci').innerHTML = '<a class="kembali" href="#lokasi">‹ Semua lokasi</a><h1>' + esc(a.n) + '</h1><p class="ket">WHS ' + esc(a.k) + ' · data Excel per ' + tanggal(D.per) + '</p>'
+      + '<div class="kpi tiga"><div><span>Skor ' + D.bulan[n] + '</span><b>' + (v == null ? '–' : pr(v)) + '</b><small>' + tanda(k) + '</small></div><div><span>Rata-rata FY</span><b>' + (ada.length ? pr(rata(ada)) : '–') + '</b><small>' + ada.length + ' dari ' + D.bulan.length + ' bulan submit</small></div><div' + (a.t ? ' class="aw"' : '') + '><span>Temuan open</span><b>' + a.t + '</b><small>' + (a.t ? 'perlu ditutup' : 'tidak ada') + '</small></div></div>'
+      + '<a class="tb" href="' + esc(a.u) + '" target="_blank" rel="noopener noreferrer">Buka folder form inspeksi</a>'
+      + kotak('Pending', (kosong.length ? '<p class="pd"><b>Inspeksi belum submit</b>' + kosong.join(', ') + '</p>' : '') + a.f.map(function (f) { var h = f[3] ? hari(f[3]) : 0; return '<article class="pd"><b>' + esc(f[0]) + '</b><p>' + (f[1] ? esc(f[1]) : 'Uraian temuan kosong di Excel.') + '</p>' + (f[2] ? '<p class="tl"><strong>Tindak lanjut:</strong> ' + esc(f[2]) + '</p>' : '') + (f[3] ? '<small' + (h > 0 ? ' class="turun"' : '') + '>Due date ' + tanggal(f[3]) + (h > 0 ? ', lewat ' + h + ' hari' : '') + '</small>' : '') + '</article>'; }).join('') || '<p class="ket">Tidak ada. Semua bulan sudah submit dan tidak ada temuan open.</p>', '')
+      + kotak('Hasil inspeksi per bulan', tabel(['Bulan', '>Skor', '>Selisih', '>Status'], D.bulan.map(function (b, i) { var x = a.s[i], y = i ? a.s[i - 1] : null, d = x != null && y != null ? x - y : null; return [lengkap(b), x == null ? '–' : pr(x), d == null ? '–' : '<span class="' + (d > .0004 ? 'naik' : d < -.0004 ? 'turun' : '') + '">' + pn(d) + '</span>', tanda(kelas(x))]; }).reverse(), ''), '');
   }
   function kotak(l, h, c) { return '<section class="k ' + c + '"><h2>' + l + '</h2>' + h + '</section>'; }
   function tabel(j, b, kosong) { return b.length ? '<table><thead><tr>' + j.map(function (x) { return '<th' + (x[0] === '>' ? ' class="ka">' + x.slice(1) : '>' + x) + '</th>'; }).join('') + '</tr></thead><tbody>' + b.map(function (r) { return '<tr>' + r.map(function (x, i) { return '<td' + (j[i][0] === '>' ? ' class="ka"' : '') + '>' + x + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>' : '<p class="ket">' + kosong + '</p>'; }
@@ -49,7 +58,7 @@
       ['Temuan open', open, D.lewat + ' lewat due date, terlama ' + D.tua + ' hari', 1]
     ].map(function (x) { return '<div' + (x[3] ? ' class="aw"' : '') + '><span>' + x[0] + '</span><b>' + x[1] + '</b><small>' + x[2] + '</small></div>'; }).join('') + '</div>';
 
-    h += kotak('Peta status area, ' + lengkap(D.bulan[B]), '<div class="peta" id="peta"><img src="gambar/peta.webp" width="1600" height="613" alt=""><svg viewBox="0 0 1600 613" role="img" aria-label="Sebaran status area; daftar lengkap ada di Lokasi inspeksi">' + D.area.slice().sort(function (a, b) { return (a.s[B] == null ? 2 : a.s[B]) < (b.s[B] == null ? 2 : b.s[B]) ? 1 : -1; }).map(function (a) { var q = xy(a); return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + rp + '" fill="' + ST[kelas(a.s[B])][2] + '" stroke="#0b2b33" stroke-width="' + rp / 5 + '"/>'; }).join('') + '</svg></div><div class="leg">' + Object.keys(ST).map(function (k) { return '<span><i style="background:' + ST[k][2] + ';box-shadow:0 0 0 1px #0b2b33"></i>' + ST[k][0] + ' ' + ST[k][3] + ' <b>(' + hit[k] + ')</b></span>'; }).join('') + '</div><p class="ket" style="margin-top:8px">Ketuk titik di peta untuk melihat lokasi dan membuka formnya.</p><div class="pilih" id="pilih"></div>', '');
+    h += kotak('Peta status area, ' + lengkap(D.bulan[B]), '<div class="peta" id="peta"><img src="gambar/peta.webp" width="1600" height="613" alt=""><svg viewBox="0 0 1600 613" role="img" aria-label="Sebaran status area; daftar lengkap ada di Lokasi inspeksi">' + D.area.slice().sort(function (a, b) { return (a.s[B] == null ? 2 : a.s[B]) < (b.s[B] == null ? 2 : b.s[B]) ? 1 : -1; }).map(function (a) { var q = xy(a); return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + rp + '" fill="' + ST[kelas(a.s[B])][2] + '" stroke="#0b2b33" stroke-width="' + rp / 5 + '"/>'; }).join('') + '</svg></div><div class="leg">' + Object.keys(ST).map(function (k) { return '<span><i style="background:' + ST[k][2] + ';box-shadow:0 0 0 1px #0b2b33"></i>' + ST[k][0] + ' ' + ST[k][3] + ' <b>(' + hit[k] + ')</b></span>'; }).join('') + '</div><p class="ket" style="margin-top:8px">Ketuk titik di peta untuk melihat hasil dan pending tiap lokasi.</p><div class="pilih" id="pilih"></div>', '');
     h += kotak('Skor nasional per bulan', grSkor(), 's6') + kotak('Area submit per bulan', grSubmit(), 's6');
     var rendah = ada.slice().sort(function (a, b) { return a.s[B] - b.s[B] || a.n.localeCompare(b.n); }).slice(0, 10);
     h += kotak('10 area skor terendah', tabel(['Area', '>Skor', '>Selisih', '>Temuan', '>Status'], rendah.map(function (a) { var d = B && a.s[B - 1] != null ? a.s[B] - a.s[B - 1] : null; return [taut(a), pr(a.s[B]), d == null ? '–' : '<span class="' + (d > .0004 ? 'naik' : d < -.0004 ? 'turun' : '') + '">' + pn(d) + '</span>', a.t, tanda(kelas(a.s[B]))]; }), 'Belum ada data.'), 's6');
@@ -60,7 +69,7 @@
     var P = ['Sort (Ringkas)', 'Set in Order (Rapi)', 'Shine (Resik)', 'Standardize (Rawat)', 'Safety (K3)'], pil = P.map(function (p) { return [p, D.item.reduce(function (x, y) { return x + (y[1] === p ? y[2] : 0); }, 0)]; });
     var bar = function (d) { var m = Math.max.apply(0, d.map(function (x) { return x[1]; })); return '<div class="bar">' + d.map(function (x) { return '<span>' + esc(x[0]) + '</span><i style="width:' + x[1] / m * 100 + '%"></i><b>' + x[1] + '</b>'; }).join('') + '</div>'; };
     var tgl = tanggal(D.per);
-    h += kotak('Temuan open per pilar 6S', bar(pil) + '<p class="ket" style="margin-top:10px">Sustain (Rajin) dinilai dari disiplin submit: ' + ada.length + ' dari ' + N + ' area.' + (kini ? '' : ' Temuan selalu posisi ' + tgl + ', tidak mengikuti periode.') + '</p>', 's6') + kotak('Temuan open per item', bar(D.item.map(function (x) { return [x[0], x[2]]; })), 's6');
+    h += kotak('Temuan open per pilar 6S', bar(pil) + '<p class="ket" style="margin-top:10px">Sustain (Rajin) dinilai dari disiplin submit: ' + ada.length + ' dari ' + N + ' area.' + (kini ? '' : ' Temuan selalu posisi ' + tgl + ', tidak mengikuti periode.') + (D.lain.length ? ' ' + D.lain.length + ' temuan berasal dari area di luar daftar (' + esc(D.lain.join(', ')) + ').' : '') + '</p>', 's6') + kotak('Temuan open per item', bar(D.item.map(function (x) { return [x[0], x[2]]; })), 's6');
     $('papan').innerHTML = h; $('peta').addEventListener('click', ketuk);
   }
   var rp = 11, xy = function (a) { return [(a.x - 94.5) / 47 * 1600, (6.5 - a.y) / 18 * 613]; };
@@ -74,21 +83,22 @@
   var saring = 'semua';
   function daftar() {
     var q = $('cari').value.trim().toLowerCase().split(/\s+/), i = D.bulan.length - 1; B = i; $('bulan').value = i;
-    var a = D.area.filter(function (a) { var t = (a.k + ' ' + a.n).toLowerCase(); return q.every(function (w) { return t.indexOf(w) >= 0; }) && (saring === 'semua' || (saring === 'belum') === (a.s[i] == null)); });
+    var a = D.area.filter(function (a) { var t = (a.k + ' ' + a.n).toLowerCase(); return q.every(function (w) { return t.indexOf(w) >= 0; }) && (saring === 'semua' || (saring === 'temuan' ? a.t > 0 : a.s[i] == null)); });
     $('jml').textContent = a.length ? a.length + ' lokasi' : 'Tidak ada lokasi yang cocok. Coba kata lain atau pilih Semua.';
     $('daftar').innerHTML = a.map(function (x) { return '<li>' + kartu(x) + '</li>'; }).join('');
   }
   var bl = isi(D.bulan.length - 1).length;
-  $('saring').innerHTML = [['semua', 'Semua (' + N + ')'], ['belum', 'Belum submit (' + (N - bl) + ')'], ['sudah', 'Sudah submit (' + bl + ')']].map(function (x) { return '<button type="button" data-s="' + x[0] + '" aria-pressed="' + (x[0] === saring) + '">' + x[1] + '</button>'; }).join('');
+  $('saring').innerHTML = [['semua', 'Semua (' + N + ')'], ['belum', 'Belum submit (' + (N - bl) + ')'], ['temuan', 'Ada temuan (' + D.area.filter(function (a) { return a.t; }).length + ')']].map(function (x) { return '<button type="button" data-s="' + x[0] + '" aria-pressed="' + (x[0] === saring) + '">' + x[1] + '</button>'; }).join('');
   $('saring').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; saring = b.dataset.s; [].forEach.call(this.children, function (c) { c.setAttribute('aria-pressed', c === b); }); daftar(); });
   $('cari').addEventListener('input', daftar);
   $('bulan').innerHTML = D.bulan.map(function (b, i) { return '<option value="' + i + '">' + lengkap(b) + '</option>'; }).join(''); $('bulan').value = B;
   $('bulan').addEventListener('change', function () { B = +this.value; gambar(); });
   $('per').textContent = 'Data Excel per ' + tanggal(D.per) + '. Halaman ini hanya tampilan.';
   function ke(awal) {
-    var l = location.hash === '#lokasi'; $('h-lokasi').hidden = !l; $('h-dashboard').hidden = l;
+    var m = /^#lokasi\/(.+)$/.exec(location.hash), r = m && D.area.filter(function (a) { return a.k === decodeURIComponent(m[1]); })[0], l = location.hash.indexOf('#lokasi') === 0; $('h-rinci').hidden = !r; $('h-lokasi').hidden = !l || !!r; $('h-dashboard').hidden = l;
+    document.title = (r ? r.n + ' · ' : '') + 'Inspeksi 6S Warehouse';
     [].forEach.call(document.querySelectorAll('nav a'), function (a) { if ((a.hash === '#lokasi') === l) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    if (l) daftar(); else { rp = innerWidth < 700 ? 20 : 11; gambar(); } if (awal !== true) scrollTo(0, 0);
+    if (r) rinci(r); else if (l) daftar(); else { rp = innerWidth < 700 ? 20 : 11; gambar(); } if (awal !== true) scrollTo(0, 0);
   }
   addEventListener('hashchange', ke); ke(true);
 })();
