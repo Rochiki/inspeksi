@@ -22,7 +22,7 @@
   function rinci(a) {
     var n = D.bulan.length - 1, v = a.s[n], k = kelas(v), ada = a.s.filter(function (x) { return x != null; }), kosong = D.bulan.filter(function (_, i) { return a.s[i] == null; }).map(lengkap);
     var hari = function (d) { return Math.round((new Date(D.per) - new Date(d)) / 864e5); };
-    $('h-rinci').innerHTML = '<a class="kembali" href="#lokasi">‹ Semua lokasi</a><h1>' + esc(a.n) + '</h1><p class="ket">WHS ' + esc(a.k) + ' · data Excel per ' + tanggal(D.per) + '</p>'
+    $('h-rinci').innerHTML = '<a class="kembali" href="#lokasi">‹ Semua lokasi</a><h1>' + esc(a.n) + '</h1><p class="ket">WHS ' + esc(a.k) + '</p><p class="ket">' + tarikan + '</p>'
       + '<div class="kpi tiga"><div><span>Skor ' + D.bulan[n] + '</span><b>' + (v == null ? '–' : pr(v)) + '</b><small>' + tanda(k) + '</small></div><div><span>Rata-rata FY</span><b>' + (ada.length ? pr(rata(ada)) : '–') + '</b><small>' + ada.length + ' dari ' + D.bulan.length + ' bulan submit</small></div><div' + (a.t ? ' class="aw"' : '') + '><span>Temuan open</span><b>' + a.t + '</b><small>' + (a.t ? 'perlu ditutup' : 'tidak ada') + '</small></div></div>'
       + '<a class="tb" href="' + esc(a.u) + '" target="_blank" rel="noopener noreferrer">Buka folder form inspeksi</a>'
       + kotak('Pending', (kosong.length ? '<p class="pd"><b>Inspeksi belum submit</b>' + kosong.join(', ') + '</p>' : '') + a.f.map(function (f) { var h = f[3] ? hari(f[3]) : 0; return '<article class="pd"><b>' + esc(f[0]) + '</b><p>' + (f[1] ? esc(f[1]) : 'Uraian temuan kosong di Excel.') + '</p>' + (f[2] ? '<p class="tl"><strong>Tindak lanjut:</strong> ' + esc(f[2]) + '</p>' : '') + (f[3] ? '<small' + (h > 0 ? ' class="turun"' : '') + '>Due date ' + tanggal(f[3]) + (h > 0 ? ', lewat ' + h + ' hari' : '') + '</small>' : '') + '</article>'; }).join('') || '<p class="ket">Tidak ada. Semua bulan sudah submit dan tidak ada temuan open.</p>', '')
@@ -80,6 +80,7 @@
   }
   function tanggal(t) { return new Date(t + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }); }
 
+  var tarikan = 'Tarikan data terakhir: ' + tanggal(D.tarik || D.per) + (D.tarik && D.tarik !== D.per ? ' (posisi Excel ' + tanggal(D.per) + ')' : '');
   var saring = 'semua';
   function daftar() {
     var q = $('cari').value.trim().toLowerCase().split(/\s+/), i = D.bulan.length - 1; B = i; $('bulan').value = i;
@@ -93,7 +94,7 @@
   $('cari').addEventListener('input', daftar);
   $('bulan').innerHTML = D.bulan.map(function (b, i) { return '<option value="' + i + '">' + lengkap(b) + '</option>'; }).join(''); $('bulan').value = B;
   $('bulan').addEventListener('change', function () { B = +this.value; gambar(); });
-  $('per').textContent = 'Data Excel per ' + tanggal(D.per) + '. Halaman ini hanya tampilan.';
+  $('per').textContent = $('per-lokasi').textContent = tarikan;
   function ke(awal) {
     var m = /^#lokasi\/(.+)$/.exec(location.hash), r = m && D.area.filter(function (a) { return a.k === decodeURIComponent(m[1]); })[0], l = location.hash.indexOf('#lokasi') === 0; $('h-rinci').hidden = !r; $('h-lokasi').hidden = !l || !!r; $('h-dashboard').hidden = l;
     document.title = (r ? r.n + ' · ' : '') + 'Inspeksi 6S Warehouse';

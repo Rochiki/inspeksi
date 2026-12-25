@@ -31,15 +31,16 @@
   <section id="h-lokasi" hidden>
     <h1>Lokasi inspeksi</h1>
     <p class="ket">Ketuk nama lokasi untuk melihat hasil dan pending. Isi form membuka folder OneDrive-nya.</p>
+    <p class="ket" id="per-lokasi"></p>
     <div class="cari"><input id="cari" type="search" placeholder="Cari nama lokasi atau kode WHS" aria-label="Cari nama lokasi atau kode WHS" autocomplete="off"><div class="saring" id="saring"></div></div>
     <p class="ket" id="jml" aria-live="polite"></p>
     <ul id="daftar"></ul>
   </section>
 </main>
 <noscript>Halaman ini memerlukan JavaScript.</noscript>
-<script src="data.js?v=3"></script>
+<script src="data.js?v=4"></script>
 <script>
-if (KUNCI.kata) KUNCI.baca(DATA6S_SANDI).then(function (d) { window.DATA6S = d; var s = document.createElement('script'); s.src = 'papan.js?v=2'; document.body.appendChild(s); }, KUNCI.ulang);
+if (KUNCI.kata) KUNCI.baca(DATA6S_SANDI).then(function (d) { window.DATA6S = d; var s = document.createElement('script'); s.src = 'papan.js?v=3'; document.body.appendChild(s); }, KUNCI.ulang);
 </script>
 </body>
 </html>

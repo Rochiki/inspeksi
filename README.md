@@ -48,6 +48,6 @@ Inspeksi APAR, hydrant, smoke dan heat detector, MCFA, tombol alarm, spill kit, 
 ## Inspeksi 6S Warehouse (`6s/`)
 Dashboard hanya tampilan, ditambah daftar lokasi yang membuka folder form inspeksi OneDrive tiap area. Sumbernya workbook "Persentase Penaatan 6S Warehouse Dashboard".
 
-Memperbarui angka: simpan workbook di Excel, jalankan `KUNCI_PORTAL=... python3 6s/ambil-data.py "nama file.xlsx"`, naikkan `data.js?v=` di `6s/index.html`, lalu push. Angka tidak ikut berubah sendiri saat Excel diubah.
+Memperbarui angka: simpan workbook di Excel, jalankan `KUNCI_PORTAL=... python3 6s/ambil-data.py "nama file.xlsx"`, naikkan `data.js?v=` di `6s/index.html`, lalu push. Angka tidak ikut berubah sendiri saat Excel diubah. Tanggal "Tarikan data terakhir" di halaman terisi otomatis dari hari skrip dijalankan (WIB).
 
 Kuncinya ringan (kata yang dibagikan ke banyak orang), jadi nama dan email PIC serta nama pemeriksa tidak diambil dari Excel. Uraian temuan dan tindak lanjutnya tampil di `#lokasi/KODE`, dengan nama orang dihapus.

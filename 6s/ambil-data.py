@@ -59,7 +59,8 @@ for v in adv.iter_rows(min_row=2, values_only=True):
     if q: q['f'].append(x)
     else: lain.append(k + ' ' + a); print('  area temuan tidak terdaftar:', k, a, '|', n)
 for q in area: q['t'] = len(q['f'])
-data = dict(per=per.isoformat(), bulan=[bulan[i] for i in sudah], target=.9, area=area,
+tarik = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))).date()          # tanggal WIB, tampil sebagai "Tarikan data terakhir"
+data = dict(per=per.isoformat(), tarik=tarik.isoformat(), bulan=[bulan[i] for i in sudah], target=.9, area=area,
             item=sorted(([n, peta.get(n, 'Lainnya'), j] for n, j in item.items()), key=lambda q: -q[2]), lewat=lewat, tua=tua, lain=lain)
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); sys.dont_write_bytecode = True
 from sandi import sandi
